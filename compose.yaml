@@ -1,0 +1,11 @@
+name: peertube-remote-runner
+services:
+  nodeapp:
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./.env:/home/peertube-runner/.env
+    image: peertube-remote-runner-docker:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
